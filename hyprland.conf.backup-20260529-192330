@@ -1,0 +1,264 @@
+################	
+###    MY    ###
+### MONITORS ###
+################
+
+monitor=eDP-1, 2880x1800@120,0x0,auto
+monitor=DP-1, 2560x1440@120,auto-up, 1.33
+
+###################
+### MY PROGRAMS ###
+###################
+
+
+$terminal = foot
+$browser = /opt/zen/zen -P
+$notes = joplin
+$menu = rofi -show drun
+$editor = /usr/sbin/code --ozone-platform=wayland --unity-launch %F
+$explorer = /usr/bin/thunar
+$volume = /usr/bin/pavucontrol
+
+#################
+### AUTOSTART ###
+#################
+
+
+exec-once = nm-applet --indicator
+exec-once = wl-paste --type text --watch cliphist store
+exec-once = wl-paste --type image --watch cliphist store
+exec-once = systemctl --user start hyprpolkitagent
+exec-once = pass-secret-service &
+exec-once = hyprpm reload
+exec-once = swayosd-server
+exec-once = mpvpaper -o "no-audio --loop-playlist" DP-1 /home/antonio/Pictures/Wallpapers/luffy-kid-pirate-ship-one-piece-moewalls-com.mp4
+
+#############################
+### ENVIRONMENT VARIABLES ###
+#############################
+
+
+env = XCURSOR_SIZE, 24
+env = HYPRCURSOR_SIZE, 24
+
+env = MOZ_ENABLE_WAYLAND, 1
+
+
+###################
+### KEYBINDINGS ###
+###################
+
+
+$mainMod = SUPER
+
+bind = $mainMod, T, exec, $terminal
+bind = $mainMod, SUPER_L, exec, pkill rofi || $menu
+bind = $mainMod, W, exec, $browser
+bind = $mainMod, C, exec, $editor
+bind = $mainMod, V, exec, $volume
+bind = $mainMod, E, exec, $explorer 
+bind = $mainMod, N, exec, $notes
+
+bind = $mainMod, Q, killactive,
+bind = $mainMod, ESCAPE, exit,
+bind = $mainMod, F, fullscreen,
+
+# Allow resizing portal dialog
+bind = ALT, L, resizeactive, 20 0
+bind = ALT, H, resizeactive, -20 0
+bind = ALT, J, resizeactive, 0 20
+bind = ALT, K, resizeactive, 0 -20
+
+# Move focus with mainMod + arrow keys
+bind = $mainMod, H, movefocus, l
+bind = $mainMod, L, movefocus, r
+bind = $mainMod, K, movefocus, u
+bind = $mainMod, J, movefocus, d
+bind = $mainMod, left, movefocus, l
+bind = $mainMod, right, movefocus, r
+bind = $mainMod, up, movefocus, u
+bind = $mainMod, down, movefocus, d
+
+# Workspace navigation on the focused monitor.
+# Hyprland 0.55: m skips empty workspaces on the monitor, r includes them, emptynm creates/selects the next empty workspace on this monitor.
+bind = $mainMod CTRL, H, workspace, m-1
+bind = $mainMod CTRL, L, workspace, m+1
+bind = $mainMod CTRL, left, workspace, m-1
+bind = $mainMod CTRL, right, workspace, m+1
+
+# Move the focused window and follow it between non-empty workspaces on the focused monitor.
+bind = $mainMod CTRL SHIFT, H, movetoworkspace, m-1
+bind = $mainMod CTRL SHIFT, L, movetoworkspace, m+1
+bind = $mainMod CTRL SHIFT, left, movetoworkspace, m-1
+bind = $mainMod CTRL SHIFT, right, movetoworkspace, m+1
+
+# Jump to an empty workspace on the focused monitor.
+bind = $mainMod CTRL, E, workspace, emptynm
+bind = $mainMod CTRL SHIFT, E, movetoworkspace, emptynm
+
+# Toggle floating state
+bind = $mainMod CTRL, V, togglefloating
+
+# Toggle split orientation
+bind = $mainMod CTRL, J, layoutmsg, togglesplit # dwindle
+
+# Capture a region and save it to your default screenshots folder
+bind = , F12, exec, hyprshot -m region && notify-send "Screenshot" "Region captured successfully"
+bind = ALT, F12, exec, hyprshot -m window && notify-send "Screenshot" "Window captured successfully" 
+bind = SHIFT, F12, exec, hyprshot -m output && notify-send "Screenshot" "Output captured successfully"
+# Volume controls
+binde = , XF86AudioRaiseVolume, exec, wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+ && swayosd-client --output-volume raise
+binde = , XF86AudioLowerVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- && swayosd-client --output-volume lower
+bind = , XF86AudioMute, exec, wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle && swayosd-client --output-volume mute-toggle
+bind = , XF86AudioMicMute, exec, wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle && swayosd-client --input-volume mute-toggle 
+
+# Brightness controls
+binde = , XF86MonBrightnessUp, exec, brightnessctl set 5%+ && swayosd-client --brightness raise
+binde = , XF86MonBrightnessDown, exec, brightnessctl set 5%- && swayosd-client --brightness lower
+
+# Media controls
+bind = , XF86AudioPlay, exec, playerctl play-pause
+bind = , XF86AudioNext, exec, playerctl next
+bind = , XF86AudioPrev, exec, playerctl previous
+
+#####################
+### MOUSE BINDS   ###
+#####################
+bindm = $mainMod, mouse:272, movewindow
+bindm = $mainMod, mouse:273, resizewindow
+bindm = $mainMod, X, resizewindow
+
+#####################
+### PLUGIN BINDS  ###
+#####################
+plugin {
+    hyprsplit {
+        num_workspaces = 10
+    }
+
+    hyprexpo {
+        columns = 3
+        gap_size = 5
+        bg_col = rgb(111111)
+        workspace_method = center current # [center/first] [workspace]
+        enable_gesture = true # 3-finger swipe
+    }   
+}
+
+#####################
+### LOOK AND FEEL ###
+#####################
+
+
+general {
+    gaps_in = 2
+    gaps_out = 24
+
+    border_size = 4
+
+    # Colori più soft e pastello
+    col.active_border = rgba(88ccffaa) rgba(99eeddaa) 45deg
+    col.inactive_border = rgba(44444466)
+
+    resize_on_border = true
+    allow_tearing = false
+    layout = dwindle
+}
+
+decoration {
+    rounding = 12
+    
+    active_opacity = 0.9
+    inactive_opacity = 0.5
+
+    shadow {
+        enabled = true
+        range = 8
+        render_power = 2
+        color = rgba(00000044)
+        offset = 0 2
+    }
+
+    blur {
+        enabled = true
+        size = 5
+        passes = 2
+        vibrancy = 0.2
+        brightness = 1.0
+        noise = 0.02
+    }
+}
+
+
+animations {
+    enabled = no
+
+    bezier = easeOut, 0.16, 1, 0.3, 1
+    bezier = easeInOut, 0.42, 0, 0.58, 1
+    bezier = softOut, 0.25, 0.46, 0.45, 0.94
+    bezier = comfortable, 0.33, 0.85, 0.56, 1
+
+    animation = global, 1, 8, comfortable
+    animation = border, 1, 8, easeOut
+    animation = borderangle, 1, 100, comfortable, loop
+    
+    animation = windows, 1, 6, comfortable, slide
+    animation = windowsIn, 1, 10, softOut, popin 90%
+    animation = windowsOut, 1, 8, easeInOut, popin 90%
+    
+    animation = fadeIn, 1, 4, easeOut
+    animation = fadeOut, 1, 3, easeInOut
+    animation = fade, 1, 5, comfortable
+    
+    animation = layers, 1, 5, softOut
+    animation = layersIn, 1, 4, easeOut, slide
+    animation = layersOut, 1, 3, easeInOut, slide
+    animation = fadeLayersIn, 1, 3, easeOut
+    animation = fadeLayersOut, 1, 2, easeInOut
+    
+    animation = workspaces, 1, 5, comfortable, slide
+    animation = workspacesIn, 1, 4, softOut, slidefade
+    animation = workspacesOut, 1, 4, easeInOut, slidefade
+}
+
+
+
+# See https://wiki.hyprland.org/Configuring/Dwindle-Layout/ for more
+dwindle {
+    preserve_split = true # You probably want this
+}
+
+
+# https://wiki.hyprland.org/Configuring/Variables/#misc
+misc {
+    force_default_wallpaper = 0
+    disable_hyprland_logo = true
+}
+
+
+#############
+### INPUT ###
+#############
+
+# https://wiki.hyprland.org/Configuring/Variables/#input
+input {
+    kb_layout = us
+    kb_variant =
+    kb_model =
+    kb_options = caps:swapescape
+    kb_rules =
+
+    follow_mouse = 1
+
+    sensitivity = 0
+
+    touchpad {
+        natural_scroll = true
+    }
+}
+
+# Hyprland 0.51+ gestures: right to next (n+1), left to previous (n-1), cycles within existing workspaces
+gestures {
+   gesture = 3, horizontal, workspace
+   workspace_swipe_distance = 20
+}

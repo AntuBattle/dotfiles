@@ -1,0 +1,42 @@
+# La mia configurazione per un arch moderno
+
+# shell
+zsh with antidote
+
+Recommended plugins for zsh:
+
+# --- Core completion & usability ---
+zsh-users/zsh-completions
+
+# --- Suggestions & highlighting ---
+zsh-users/zsh-autosuggestions
+zsh-users/zsh-syntax-highlighting
+
+# --- History improvements ---
+zsh-users/zsh-history-substring-search
+
+# --- Key bindings (better Ctrl+R, Emacs-like) ---
+zsh-users/zsh-autopair
+
+# --- Git helpers ---
+ohmyzsh/ohmyzsh path:plugins/git
+
+# --- Directory navigation ---
+ohmyzsh/ohmyzsh path:plugins/extract
+
+# --- Command quality-of-life ---
+ohmyzsh/ohmyzsh path:plugins/sudo
+ohmyzsh/ohmyzsh path:plugins/colored-man-pages
+ohmyzsh/ohmyzsh path:plugins/copybuffer
+
+zoxide path (double check)
+
+## Utilities 
+
+sudo pacman -S eza ripgrep fzf bat zoxide fd btop ncdu tldr lazygit tmux
+
+## Configurazione tmux
+https://tmux.info/docs/configuration
+
+## zoxide
+Run zoxide init $SHELL and append to shell config file, or append it in antibody plugins
