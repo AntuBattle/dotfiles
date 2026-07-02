@@ -1,0 +1,17 @@
+[config]
+# ...
+
+[templates.hyprland]
+input_path = '~/.config/matugen/templates/hyprland-colors.conf'
+output_path = '~/.config/hypr/colors.conf'
+post_hook = 'hyprctl reload'
+
+
+#[templates.hyprpanel]
+#input_path = '~/.config/matugen/templates/hyprpanel-colors.conf'
+#output_path = '~/.config/hyprpanel/colors.json'
+#post_hook = "hyprpanel -q; hyprpanel &"
+
+[templates.rofi]
+input_path = '~/.config/matugen/templates/rofi.conf'
+output_path = '~/.config/rofi/themes/forest.rasi'

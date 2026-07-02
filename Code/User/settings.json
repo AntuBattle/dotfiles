@@ -1,0 +1,46 @@
+{
+    "roo-cline.allowedCommands": [
+        "git log",
+        "git diff",
+        "git show"
+    ],
+    "roo-cline.deniedCommands": [],
+    "chat.disableAIFeatures": true,
+    "editor.lineNumbers": "relative",
+    "roo-cline.debug": false,
+    "workbench.colorTheme": "Kanagawa",
+    "vim.insertModeKeyBindings": [],
+    "vim.commandLineModeKeyBindings": [],
+    "keyboard.dispatch": "keyCode",
+    "vim.useSystemClipboard": true,
+    "terminal.integrated.stickyScroll.enabled": false,
+    "dart.flutterSdkPath": "/home/antonio/development/Flutter/flutter",
+    "terminal.external.linuxExec": "zsh",
+    "vscode-office.editorTheme": "Github Dark",
+    "editor.fontFamily": "'Fira Code', 'monospace', monospace",
+    "terminal.integrated.fontLigatures.enabled": true,
+    "editor.lineHeight": 1.6,
+    "editor.unicodeHighlight.invisibleCharacters": false,
+    "editor.unicodeHighlight.ambiguousCharacters": false,
+    "terminal.integrated.profiles.linux": {
+        "bash": {
+            "path": "bash",
+            "icon": "terminal-bash"
+        },
+        "zsh": {
+            "path": "/usr/sbin/zsh"
+        },
+        "fish": {
+            "path": "fish"
+        },
+        "tmux": {
+            "path": "/usr/sbin/tmux",
+            "icon": "terminal-tmux"
+        },
+        "pwsh": {
+            "path": "pwsh",
+            "icon": "terminal-powershell"
+        }
+    },
+    "terminal.integrated.defaultProfile.linux": "zsh"
+}

@@ -1,0 +1,27 @@
+
+# --- Core completion & usability ---
+zsh-users/zsh-completions
+
+# --- Suggestions & highlighting ---
+zsh-users/zsh-autosuggestions
+zsh-users/zsh-syntax-highlighting
+
+# --- History improvements ---
+zsh-users/zsh-history-substring-search
+
+# --- Key bindings (better Ctrl+R, Emacs-like) ---
+hlissner/zsh-autopair
+
+# --- Git helpers ---
+ohmyzsh/ohmyzsh path:plugins/git
+
+# --- Directory navigation ---
+ohmyzsh/ohmyzsh path:plugins/extract
+
+# --- Command quality-of-life ---
+ohmyzsh/ohmyzsh path:plugins/sudo
+ohmyzsh/ohmyzsh path:plugins/colored-man-pages
+ohmyzsh/ohmyzsh path:plugins/copybuffer
+
+# --- Zsh theme ---
+romkatv/powerlevel10k

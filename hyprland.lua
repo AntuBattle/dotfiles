@@ -31,12 +31,23 @@ local workspace_overview = "/home/antonio/.config/hypr/scripts/workspace-overvie
 local apply_plugin_config
 local PLUGIN_CONFIG_RETRY_DELAY_MS = 500
 local PLUGIN_CONFIG_MAX_ATTEMPTS = 20
+local portal_environment_variables = table.concat({
+    "WAYLAND_DISPLAY",
+    "XDG_CURRENT_DESKTOP",
+    "XDG_SESSION_DESKTOP",
+    "XDG_SESSION_TYPE",
+    "HYPRLAND_INSTANCE_SIGNATURE",
+    "MOZ_ENABLE_WAYLAND",
+    "ELECTRON_OZONE_PLATFORM_HINT",
+}, " ")
 
 -----------------
 --- AUTOSTART ---
 -----------------
 
 hl.on("hyprland.start", function()
+    hl.exec_cmd("systemctl --user import-environment " .. portal_environment_variables)
+    hl.exec_cmd("dbus-update-activation-environment --systemd " .. portal_environment_variables)
     hl.exec_cmd("nm-applet --indicator")
     hl.exec_cmd("wl-paste --type text --watch cliphist store")
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
@@ -57,6 +68,10 @@ end)
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("MOZ_ENABLE_WAYLAND", "1")
+hl.env("ELECTRON_OZONE_PLATFORM_HINT", "wayland")
+hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
+hl.env("XDG_SESSION_DESKTOP", "Hyprland")
+hl.env("XDG_SESSION_TYPE", "wayland")
 
 -----------------
 --- KEYBINDS  ---
@@ -212,9 +227,9 @@ end)
 hl.config({
     general = {
         gaps_in = 2,
-        gaps_out = 24,
+        gaps_out = 8,
 
-        border_size = 4,
+        border_size = 0,
 
         -- Colori più soft e pastello
         col = {
